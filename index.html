@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INVITATION — Vũ Văn Thành Phát</title>
+  <!-- Load Google Fonts for crisp fallback support alongside system fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset and base styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      overflow: hidden;
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    } 
+     }
+    /* Full-viewport centered flex wrapper */
+    .stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh; /* Dynamic viewport height for mobile browsers */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #000000;
+    }
+     .meo {
+       
+     }
+    /* Responsive 16:9 SVG canvas */
+    .invitation-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      user-select: none;
+    }
+
+    /* Text styling inside SVG */
+    .text-invitation {
+      font-family: Georgia, 'Times New Roman', 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 112px;
+      fill: #FFFFFF;
+      letter-spacing: 14px;
+    }
+
+    .text-time-main {
+      font-family: Georgia, 'Times New Roman', 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 86px;
+      fill: #FFFFFF;
+      stroke: #E63900;
+      stroke-width: 4.5px;
+      paint-order: stroke fill;
+      stroke-linejoin: round;
+      letter-spacing: 6px;
+    }
+
+    .text-time-shadow {
+      font-family: Georgia, 'Times New Roman', 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 86px;
+      fill: #555533;
+      stroke: #555533;
+      stroke-width: 4.5px;
+      paint-order: stroke fill;
+      stroke-linejoin: round;
+      letter-spacing: 6px;
+      opacity: 0.85;
+    }
+
+    .text-name {
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 42px;
+      fill: #FFFFFF;
+      letter-spacing: 1.5px;
+    }
+
+    /* Entrance animation: slide diagonally from bottom-left to top-right */
+    @keyframes slideInDiagonal {
+      0% {
+        opacity: 0;
+        transform: translate(-120px, 80px);
+      }
+      100% {
+        opacity: 1;
+        transform: translate(0, 0);
+      }
+    }
+
+    /* Apply staggered entrance animations when .is-animated is active */
+    .is-animated .anim-black-panel {
+      animation: slideInDiagonal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+
+    .is-animated .anim-invitation {
+      animation: slideInDiagonal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+    }
+
+    .is-animated .anim-time {
+      animation: slideInDiagonal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.48s both;
+    }
+
+    /* Staggered diagonal entrance for each slanted black tile */
+    .is-animated .anim-tile-1 {
+      animation: slideInDiagonal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    }
+
+    .is-animated .anim-tile-2 {
+      animation: slideInDiagonal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+    }
+
+    .is-animated .anim-tile-3 {
+      animation: slideInDiagonal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+    }
+
+    .is-animated .anim-tile-4 {
+      animation: slideInDiagonal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.50s both;
+    }
+
+    .is-animated .anim-tile-5 {
+      animation: slideInDiagonal 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.62s both;
+    }
+
+    /* Continuous reliable gliding animations for blue shapes inside black tile clipPaths */
+    /* Independent of .is-animated so replaying the entrance never interrupts or wears off */
+    @keyframes driftTileA {
+      0% {
+        transform: translate(-34px, -26px);
+      }
+      100% {
+        transform: translate(34px, 28px);
+      }
+    }
+
+    @keyframes driftTileB {
+      0% {
+        transform: translate(32px, -30px);
+      }
+      100% {
+        transform: translate(-36px, 26px);
+      }
+    }
+    /* Seamless closed CSS keyframe loops for blue parts inside black tile clipPaths */
+    /* 0% and 100% are identical so they never snap back to the first frame */
+    @keyframes blueDrift1 {
+      0%, 100% {
+        transform: translate(0px, 0px);
+      }
+      50% {
+        transform: translate(20px, -22px);
+      }
+    }
+
+    @keyframes blueDrift2 {
+      0%, 100% {
+        transform: translate(0px, 0px);
+      }
+      50% {
+        transform: translate(-24px, 18px);
+      }
+    }
+
+    @keyframes blueDrift3 {
+      0%, 100% {
+        transform: translate(0px, 0px);
+      }
+      50% {
+        transform: translate(26px, 20px);
+      }
+    }
+
+    @keyframes blueDrift4 {
+      0%, 100% {
+        transform: translate(0px, 0px);
+      }
+      50% {
+        transform: translate(-20px, -24px);
+      }
+    }
+
+    .blue-drift-1,
+    .blue-drift-2,
+    .blue-drift-3,
+    .blue-drift-4 {
+      transform-box: fill-box;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .blue-drift-1 {
+      animation: blueDrift1 6.5s ease-in-out infinite;
+    }
+
+    .blue-drift-2 {
+      animation: blueDrift2 7.2s ease-in-out infinite;
+    }
+
+    .blue-drift-3 {
+      animation: blueDrift3 8s ease-in-out infinite;
+    }
+
+    .blue-drift-4 {
+      animation: blueDrift4 7.6s ease-in-out infinite;
+    }
+
+    /* Floating top-right controls (Replay + Fullscreen) */
+    .controls-bar {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(0, 0, 0, 0.45);
+      color: #FFFFFF;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0.4;
+      transition: opacity 0.25s ease, transform 0.2s ease, background 0.25s ease;
+    }
+
+    .ctrl-btn:hover,
+    .ctrl-btn:focus-visible {
+      opacity: 1;
+      background: rgba(0, 0, 0, 0.85);
+      transform: scale(1.06);
+      outline: none;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.95);
+    }
+
+    .ctrl-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Adjust touch target slightly on small mobile screens */
+    @media (max-width: 640px) {
+      .controls-bar {
+        top: 10px;
+        right: 10px;
+        gap: 6px;
+      }
+
+      .ctrl-btn {
+        width: 44px;
+        height: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage is-animated" id="stage" aria-label="Invitation Graphic">
+    <!-- Subtle Floating Controls: Replay Entrance & Fullscreen Toggle -->
+    <div class="controls-bar">
+      <button style="width:50px; height:20px; border-radius:5px; background:white;font-size:15px; font-family: story.ttf;opacity:50%;" id="bt">
+      </button>
+    </div>
+      <audio src="p3.mp3" id="bgplay" controls autoplay loop style="display:none;"></audio>
+    <!-- Pure Vector 16:9 SVG Graphic -->
+    <svg
+      id="invitationSvg"
+      class="invitation-svg"
+      viewBox="0 0 1280 720"
+      preserveAspectRatio="xMidYMid meet"
+      xmlns="http://www.w3.org/2000/svg"
+      role="img"
+      aria-labelledby="svgTitle svgDesc"
+    >
+      <title id="svgTitle">INVITATION 11:30-&gt;13:45 — Vũ Văn Thành Phát</title>
+      <desc id="svgDesc">
+        Geometric invitation banner featuring black, red, yellow-gold, and animated clipped blue diagonal bands with crisp vector typography.
+      </desc>
+
+      <defs>
+        <!-- Clip everything strictly to the 1280x720 16:9 canvas -->
+        <clipPath id="canvasClip">
+          <rect x="0" y="0" width="1280" height="720" />
+        </clipPath>
+
+        <!-- Clipping masks for all 5 perspective-aligned crosswalk black tiles -->
+        <!-- Top edge runs along the exact vanishing-point ray from (0,665) to (1280,90) -->
+        <!-- Every tile extends cleanly downward past y = 720 along its exact perspective rays -->
+
+        <!-- Tile 1 (far left corner) -->
+        <clipPath id="clipTile1">
+          <polygon points="0,665 130,607 148,920 0,920" />
+        </clipPath>
+
+        <!-- Tile 2 (center-left) -->
+        <clipPath id="clipTile2">
+          <polygon points="256,550 374,497 506,920 330,920" />
+        </clipPath>
+
+        <!-- Tile 3 (center anchor tile holding "Vũ Văn / Thành Phát" PNG) -->
+        <clipPath id="clipTile3">
+          <polygon points="486,447 608,392 982,920 712,920" />
+        </clipPath>
+
+        <!-- Tile 4 (center-right) -->
+        <clipPath id="clipTile4">
+          <polygon points="752,327 912,255 1520,860 1230,920" />
+        </clipPath>
+
+        <!-- Tile 5 (far right) -->
+        <clipPath id="clipTile5">
+          <polygon points="1136,155 1280,90 1680,480 1560,640" />
+        </clipPath>
+
+        <!-- Tile 2 (second from left) -->
+        <clipPath id="clipTile2">
+          <polygon points="257,548 365,499 459,720 296,720" />
+        </clipPath>
+
+        <!-- Tile 3 (center anchor tile directly under 'Vũ Văn / Thành Phát') -->
+        <clipPath id="clipTile3">
+          <polygon points="488,444 602,393 899,720 698,720" />
+        </clipPath>
+
+        <!-- Tile 4 (fourth large tile to the right) -->
+        <clipPath id="clipTile4">
+          <polygon points="748,327 903,258 1280,468 1280,620 1126,625" />
+        </clipPath>
+
+        <!-- Tile 5 (far-right sliver near upper-right edge) -->
+        <clipPath id="clipTile5">
+          <polygon points="1140,152 1280,90 1280,200" />
+        </clipPath>
+
+        <!-- Soft blur filter for subtle shadow depth on the time text -->
+        <filter id="softShadow" x="-10%" y="-10%" width="130%" height="130%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="2.5" result="blur" />
+          <feOffset in="blur" dx="-5" dy="-5" result="offsetBlur" />
+          <feFlood flood-color="#555533" flood-opacity="0.7" result="color" />
+          <feComposite in="color" in2="offsetBlur" operator="in" result="shadow" />
+          <feMerge>
+            <feMergeNode in="shadow" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+
+      <g clip-path="url(#canvasClip)">
+        <!-- 1. Solid Yellow-Gold Crosswalk Base Background -->
+        <rect x="0" y="0" width="1280" height="720" fill="#FFD600" />
+
+        <!-- 2. Extended Perspective-Aligned Crosswalk Black Tiles with Clipped Drifting Blue Shapes -->
+        <!-- Outer <g> runs the staggered diagonal entrance; inner .blue-drift-* runs forever independently -->
+
+        <!-- Tile 1 (far left) -->
+        <g class="anim-tile-1">
+          <g clip-path="url(#clipTile1)">
+            <rect x="-20" y="590" width="210" height="350" fill="#000000" />
+            <g class="blue-drift-1">
+              <polygon points="-40,590 190,545 215,820 -30,840" fill="#0000FF" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Tile 2 (center-left) -->
+        <g class="anim-tile-2">
+          <g clip-path="url(#clipTile2)">
+            <rect x="230" y="480" width="320" height="460" fill="#000000" />
+            <g class="blue-drift-2">
+              <polygon points="215,495 470,435 555,785 280,825" fill="#0000FF" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Tile 3 (center anchor tile with "Vũ Văn / Thành Phát" PNG) -->
+        <g class="anim-tile-3">
+          <g clip-path="url(#clipTile3)">
+            <rect x="460" y="370" width="560" height="570" fill="#000000" />
+            <g class="blue-drift-3">
+              <polygon points="440,395 765,305 900,670 555,745" fill="#0000FF" />
+            </g>
+          </g>
+          <!-- Transparent PNG asset for "Vũ Văn / Thành Phát" -->
+          <image
+            href="Không Có Tiêu Đề267_20261218200607.png"
+            x="-35"
+            y="1"
+            width="1280"
+            height="720"
+            class="meo"
+            preserveAspectRatio="xMidYMid meet"
+          />
+        </g>
+
+        <!-- Tile 4 (center-right) -->
+        <g class="anim-tile-4">
+          <g clip-path="url(#clipTile4)">
+            <rect x="720" y="230" width="840" height="710" fill="#000000" />
+            <g class="blue-drift-4">
+              <polygon points="735,270 1245,150 1445,620 960,720" fill="#0000FF" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Tile 5 (far right) -->
+        <g class="anim-tile-5">
+          <g clip-path="url(#clipTile5)">
+            <rect x="1100" y="70" width="600" height="600" fill="#000000" />
+            <g class="blue-drift-5">
+              <polygon points="1090,115 1440,25 1590,410 1210,485" fill="#0000FF" />
+            </g>
+          </g>
+        </g>
+
+        <!-- 3. Main thick yellow-gold diagonal banner (forms the crisp top border of the crosswalk) -->
+        <polygon points="0,380 870,0 1280,0 1280,90 0,665" fill="#FFD600" />
+
+        <!-- 4. Tilted Black Top-Left Panel + Red Accent Stripes (animated entrance group) -->
+        <g class="anim-black-panel">
+          <polygon points="-140,-100 940,-100 870,0 0,380 -140,442" fill="#000000" />
+          <polygon points="0,224 510,0 538,0 0,236" fill="#FF0000" />
+          <polygon points="0,336 762,0 814,0 0,358" fill="#FF0000" />
+        </g>
+
+        <!-- 5. "INVITATION" Vector Text (staggered entrance) -->
+        <g class="anim-invitation">
+          <text
+            class="text-invitation"
+            x="0"
+            y="0"
+            transform="translate(22, 460) rotate(-24.2)"
+          >INVITATION</text>
+        </g>
+
+        <!-- 6. "11:30->13:45" Transparent PNG Asset (staggered entrance) -->
+        <g class="anim-time">
+          <image
+            href="Không Có Tiêu Đề267_20261218200632.png"
+            x="0"
+            y="0"
+            width="1280"
+            height="720"
+            preserveAspectRatio="xMidYMid meet"
+          />
+        </g>
+      </g>
+    </svg>
+  </main>
+
+  <script>
+    /**
+     * Replay Entrance Animation & Fullscreen Toggle Controller
+     */
+    (function () {
+      const stage = document.getElementById('stage');
+      const replayBtn = document.getElementById('replayBtn');
+      const btn = document.getElementById('fullscreenBtn');
+      const iconExpand = document.getElementById('fsIconExpand');
+      const iconCompress = document.getElementById('fsIconCompress');
+
+      // Replay the staggered diagonal entrance animation
+      if (replayBtn && stage) {
+        replayBtn.addEventListener('click', function () {
+          stage.classList.remove('is-animated');
+          // Trigger reflow so the browser restarts CSS animations cleanly
+          void stage.offsetWidth;
+          stage.classList.add('is-animated');
+        });
+      }
+
+      function updateIcons() {
+        const isFs = Boolean(
+          document.fullscreenElement ||
+          document.webkitFullscreenElement ||
+          document.mozFullScreenElement ||
+          document.msFullscreenElement
+        );
+        iconExpand.style.display = isFs ? 'none' : 'block';
+        iconCompress.style.display = isFs ? 'block' : 'none';
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          try {
+            const docEl = document.documentElement;
+            const isFs = Boolean(
+              document.fullscreenElement ||
+              document.webkitFullscreenElement ||
+              document.mozFullScreenElement ||
+              document.msFullscreenElement
+            );
+
+            if (!isFs) {
+              if (docEl.requestFullscreen) {
+                docEl.requestFullscreen();
+              } else if (docEl.webkitRequestFullscreen) {
+                docEl.webkitRequestFullscreen();
+              } else if (docEl.msRequestFullscreen) {
+                docEl.msRequestFullscreen();
+              }
+            } else {
+              if (document.exitFullscreen) {
+                document.exitFullscreen();
+              } else if (document.webkitExitFullscreen) {
+                document.webkitExitFullscreen();
+              } else if (document.msExitFullscreen) {
+                document.msExitFullscreen();
+              }
+            }
+          } catch (err) {
+            console.warn('Fullscreen toggle unavailable:', err);
+          }
+        });
+      }
+
+      document.addEventListener('fullscreenchange', updateIcons);
+      document.addEventListener('webkitfullscreenchange', updateIcons);
+      document.addEventListener('mozfullscreenchange', updateIcons);
+      document.addEventListener('MSFullscreenChange', updateIcons);
+    })();
+   const bt = document.getElementById("bt")
+  const play = document.getElementById("bgplay")
+  bt.addEventListener("click", () => {
+  play.play();
+});
+  </script>
+</body>
+</html>
